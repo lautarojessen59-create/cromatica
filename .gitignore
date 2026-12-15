@@ -1,0 +1,28 @@
+# dependencias y builds
+node_modules/
+dist/
+*.log
+
+# packs originales comprimidos (los assets usados ya están en assets/)
+packs/*.zip
+
+# cachés de python
+__pycache__/
+*.pyc
+
+# archivos temporales de pruebas y datos locales
+cookies.txt
+bp.html
+pp.html
+temp.html
+tools/dbg*.mjs
+tools/_splice.py
+tools/map-5.txt
+
+# referencias de trabajo (no son assets del juego)
+docs/*.png
+assets/generated/_preview_*.png
+
+# estado interno
+LAUCRAFT-ESTADO.md
+HANDOFF.md

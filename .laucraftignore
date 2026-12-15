@@ -1,0 +1,15 @@
+# Laucraft: no publicar todavía (ver LAUCRAFT-ESTADO.md)
+# Excluir sólo estado interno, notas y cachés. El paquete, si algún día se
+# publica, debería llevar dist/ + launcher propio.
+LAUCRAFT-ESTADO.md
+HANDOFF.md
+node_modules/
+packs/*.zip
+__pycache__/
+*.pyc
+cookies.txt
+bp.html
+pp.html
+temp.html
+docs/*.png
+assets/generated/_preview_*.png

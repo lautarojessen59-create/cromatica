@@ -1,0 +1,17 @@
+{
+  "name": "cromatica",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Cromatica: El Ultimo Color - a 2D pixel platformer",
+  "scripts": {
+    "build": "node tools/build.mjs",
+    "dev": "node tools/build.mjs --dev && node tools/serve.mjs",
+    "start": "node tools/build.mjs && node tools/serve.mjs",
+    "validate": "node tools/validate-levels.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "phaser": "3.90.0"
+  }
+}
