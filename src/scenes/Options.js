@@ -31,11 +31,11 @@ export class OptionsScene extends Phaser.Scene {
   create() {
     this.opts = get().opts
     dim(this, 0.72)
-    panel(this, 100, 40, 440, 256, { accent: 0x2cc5f6 })
+    panel(this, 100, 40, 440, 264, { accent: 0x2cc5f6 })
     this.add.text(GAME_W / 2, 54, 'OPCIONES', {
       ...TXT(20, '#fee481'), stroke: '#0b0a14', strokeThickness: 4,
     }).setOrigin(0.5).setResolution(2)
-    this.add.text(GAME_W / 2, 76, 'aplicá los cambios con ← →', { ...TXT(12, '#959ab1') })
+    this.add.text(GAME_W / 2, 76, 'aplicá los cambios con ← →', { ...TXT(12, '#b3aecb') })
       .setOrigin(0.5).setResolution(3)
 
     this.rows = [
@@ -105,10 +105,10 @@ export class OptionsScene extends Phaser.Scene {
     this.dim2 = null
     this.rowsG = this.add.graphics()
     this.rowTexts = []
-    this.footer = this.add.text(GAME_W / 2, 270, this.rows[0].hint, { ...TXT(12, '#959ab1') })
+    this.footer = this.add.text(GAME_W / 2, 282, this.rows[0].hint, { ...TXT(12, '#c9c9d6') })
       .setOrigin(0.5).setResolution(3)
     this.add.text(GAME_W / 2, GAME_H - 12, '↑ ↓ elegir · ← → cambiar · Enter confirmar · Esc volver', {
-      ...TXT(12, '#5b5a80'),
+      ...TXT(12, '#8a86ad'),
     }).setOrigin(0.5, 1).setResolution(3)
 
     this.inp = new InputKit(this)
@@ -147,7 +147,7 @@ export class OptionsScene extends Phaser.Scene {
       })
       this.rowTexts.push(t)
       const v = this.add.text(x + 380, y0 + i * rh, r.get(), {
-        ...TXT(16, on ? '#f2eede' : '#8a86ad'),
+        ...TXT(16, on ? '#f2eede' : '#c9c9d6'),
       }).setOrigin(1, 0).setResolution(2)
       v.setInteractive({ useHandCursor: true })
       v.on('pointerdown', () => { this.index = i; r.change(1); this.draw() })
@@ -174,6 +174,8 @@ export class OptionsScene extends Phaser.Scene {
     save()
     const a = audio(); if (a) a.sfx('uiClose')
     this.scene.stop()
+    // Pause hid itself while Options was open; bring it back before resuming.
+    if (this.from === 'Pause') this.scene.setVisible(true, 'Pause')
     if (this.scene.isPaused(this.from)) this.scene.resume(this.from)
   }
 

@@ -100,7 +100,7 @@ export class EndingScene extends Phaser.Scene {
     })
 
     this.prompt = this.add.text(GAME_W / 2, GAME_H - 22, 'Enter para volver al inicio', {
-      ...TXT(8, '#6f7390'),
+      ...TXT(8, '#959ab1'),
     }).setOrigin(0.5).setResolution(3).setAlpha(0)
     this.tweens.add({ targets: this.prompt, alpha: 1, delay: 3200, duration: 900 })
     this.tweens.add({ targets: this.prompt, alpha: 0.35, delay: 4200, duration: 800, yoyo: true, repeat: -1 })

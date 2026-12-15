@@ -30,17 +30,20 @@ export class HUDScene extends Phaser.Scene {
     this.g = this.add.graphics().setDepth(1)
     this.hearts = []
     for (let i = 0; i < 3; i++) {
-      const h = this.add.image(22 + i * 23, 20, 'props', 7).setScale(2.2).setDepth(2)
+      const h = this.add.image(22 + i * 23, 20, 'props', 7)
+        .setOrigin(0.5, 0.75).setScale(2.2).setDepth(2)
       this.hearts.push(h)
     }
     this.lifeIcon = this.add.image(20, 43, 'nima', 0).setScale(0.72).setDepth(2)
     this.lifeTxt = this.add.text(33, 43, '3', {
       ...TXT(13, '#e8e4f0'), stroke: '#0b0a14', strokeThickness: 3,
     }).setOrigin(0, 0.5).setResolution(2).setDepth(2)
-    this.sparkIcon = this.add.image(94, 20, 'props', 11).setScale(1.7).setDepth(2)
+    this.sparkIcon = this.add.image(94, 20, 'props', 11)
+      .setOrigin(0.5, 0.86).setScale(1.7).setDepth(2)
     this.sparkTxt = this.add.text(108, 20, '0', { ...TXT(13, '#fee481'), stroke: '#0b0a14', strokeThickness: 3 })
       .setOrigin(0, 0.5).setResolution(2).setDepth(2)
-    this.shardIcon = this.add.image(GAME_W - 100, 20, 'props', 2).setScale(1.6).setDepth(2)
+    this.shardIcon = this.add.image(GAME_W - 100, 20, 'props', 2)
+      .setOrigin(0.5, 0.735).setScale(1.6).setDepth(2)
     this.shardTxt = this.add.text(GAME_W - 86, 20, '0/5', { ...TXT(13, '#d9b8ff'), stroke: '#0b0a14', strokeThickness: 3 })
       .setOrigin(0, 0.5).setResolution(2).setDepth(2)
 

@@ -37,20 +37,20 @@ export class LevelEndScene extends Phaser.Scene {
       .setOrigin(0.5).setResolution(3)
 
     // shard rising out of the panel
-    const shard = this.add.image(GAME_W / 2, 126, 'props', 3).setScale(2).setTint(0xd9b8ff)
-    const aura = this.add.image(GAME_W / 2, 126, 'glow').setScale(3.4).setAlpha(0.35).setTint(0xd9b8ff)
+    const shard = this.add.image(GAME_W / 2, 138, 'props', 3).setScale(1.7).setTint(0xd9b8ff)
+    const aura = this.add.image(GAME_W / 2, 138, 'glow').setScale(2.9).setAlpha(0.35).setTint(0xd9b8ff)
     this.tweens.add({ targets: shard, angle: 360, duration: 7000, repeat: -1 })
-    this.tweens.add({ targets: [shard, aura], y: 120, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' })
+    this.tweens.add({ targets: [shard, aura], y: 132, duration: 1400, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' })
     this.tweens.add({ targets: aura, alpha: 0.15, duration: 900, yoyo: true, repeat: -1 })
 
     const best = d.best[this.level] || { score: this.score, time: this.secs }
     const row = (y, k, v, col = '#f2eede') => {
-      this.add.text(150, y, k, { ...TXT(14, '#8a86ad') }).setResolution(3)
+      this.add.text(150, y, k, { ...TXT(14, '#b3aecb') }).setResolution(3)
       this.add.text(490, y, v, { ...TXT(16, col) }).setOrigin(1, 0).setResolution(2)
     }
     row(166, 'chispas de este recorrido', String(this.score), '#fee481')
     row(188, 'tiempo', `${this.secs}s`, '#f2eede')
-    row(210, 'récord del mundo', `${best.score} chispas · ${best.time}s`, '#c9c9d6')
+    row(210, 'récord del mundo', `${best.score} chispas · ${best.time}s`, '#d8d3e8')
     row(232, this.noHit ? 'sin un rasguño' : 'raspones', this.noHit ? 'sí' : 'unos cuantos',
       this.noHit ? '#7fe08a' : '#dd442c')
 
@@ -67,13 +67,13 @@ export class LevelEndScene extends Phaser.Scene {
       this, 220 + i * 200, 268, 176, 24, b.label, () => b.action(),
     ))
     if (next > this.level) {
-      this.add.text(GAME_W / 2, 294, `próximo: ${WORLD_NAMES[next - 1]}`, { ...TXT(14, '#8a86ad') })
+      this.add.text(GAME_W / 2, 98, `próximo: ${WORLD_NAMES[next - 1]}`, { ...TXT(12, '#b3aecb') })
         .setOrigin(0.5).setResolution(3)
     }
 
-    this.add.text(GAME_W / 2, GAME_H - 12, '← → elegir · Enter confirmar', { ...TXT(12, '#5b5a80') })
+    this.add.text(GAME_W / 2, GAME_H - 12, '← → elegir · Enter confirmar', { ...TXT(12, '#8a86ad') })
       .setOrigin(0.5, 1).setResolution(3)
-    this.hint = this.add.text(GAME_W / 2, 312, '', { ...TXT(12, '#959ab1') })
+    this.hint = this.add.text(GAME_W / 2, 312, '', { ...TXT(12, '#d8d3e8') })
       .setOrigin(0.5).setResolution(3)
 
     this.inp = new InputKit(this)

@@ -9,6 +9,13 @@ del Prisma y devolverle el color a un mundo que se está apagando.
 - Cinco mundos con mecánica nueva cada uno, jefes con fases, 11 tipos de enemigo.
 - Guardado automático en `localStorage`, selección de mundo, opciones y logros.
 
+## Jugar online
+
+**https://lautarojessen59-create.github.io/cromatica/**
+
+Se puede instalar como app (PWA) y jugar sin conexión después de la primera
+carga. El resumen de desarrollo está en `CROMATICA-Resumen.pdf`.
+
 ## Cómo jugar
 
 ### En el navegador (desarrollo)

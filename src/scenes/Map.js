@@ -66,7 +66,7 @@ export class MapScene extends Phaser.Scene {
         .setTint(unlocked ? (cleared ? 0xfee481 : 0xd9b8ff) : 0x4a4763)
       const num = this.add.text(0, -34, `${lv.id}`, { ...TXT(8, unlocked ? '#f2eede' : '#5b5a80') })
         .setOrigin(0.5).setResolution(3)
-      const nm = this.add.text(0, 30, WORLD_NAMES[i], { ...TXT(8, unlocked ? '#c9c9d6' : '#5b5a80') })
+      const nm = this.add.text(0, 30, WORLD_NAMES[i], { ...TXT(8, unlocked ? '#e8e4f0' : '#5b5a80') })
         .setOrigin(0.5).setResolution(3)
       c.add([halo, ring, shard, num, nm])
       c.setSize(64, 64).setInteractive({ useHandCursor: true })
@@ -113,7 +113,7 @@ export class MapScene extends Phaser.Scene {
       n.c.setScale(on ? 1.18 : 1)
       n.ring.setStrokeStyle(2, on ? 0xfee481 : n.unlocked ? 0x8a86ad : 0x3a3750)
       n.num.setColor(on ? '#fee481' : n.unlocked ? '#f2eede' : '#5b5a80')
-      n.nm.setColor(on ? '#f2eede' : n.unlocked ? '#c9c9d6' : '#5b5a80')
+      n.nm.setColor(on ? '#ffffff' : n.unlocked ? '#e8e4f0' : '#5b5a80')
       n.shard.setAlpha(n.unlocked ? 1 : 0.55)
     })
     const lv = LEVELS[this.index]
@@ -124,7 +124,7 @@ export class MapScene extends Phaser.Scene {
     this.infoStat.setText(n.unlocked
       ? `${n.cleared ? 'completado' : 'pendiente'}\n${best ? `mejor ${best.score} chispas · ${best.time}s` : 'sin récord'}`
       : 'bloqueado')
-    this.infoStat.setColor(n.unlocked ? '#959ab1' : '#5b5a80')
+    this.infoStat.setColor(n.unlocked ? '#b3aecb' : '#5b5a80')
   }
 
   toast(text) {

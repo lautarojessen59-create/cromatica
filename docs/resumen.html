@@ -1,0 +1,458 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>CROMÁTICA — Resumen de desarrollo</title>
+<style>
+  @page { size: A4; margin: 0; }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    color: #1a1726;
+    background: #f6f2e8;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+  .page {
+    width: 210mm; height: 297mm;
+    padding: 16mm 17mm 13mm 17mm;
+    position: relative;
+    background: #f6f2e8;
+    overflow: hidden;
+    page-break-after: always;
+  }
+  .page:last-child { page-break-after: auto; }
+  .mono { font-family: Consolas, "Courier New", monospace; }
+
+  /* ---------- cover ---------- */
+  .cover {
+    display: flex; flex-direction: column; justify-content: center;
+    background:
+      radial-gradient(120mm 90mm at 72% 8%, rgba(180,156,240,.16), transparent 70%),
+      radial-gradient(140mm 100mm at 8% 96%, rgba(255,217,138,.10), transparent 70%),
+      #0b0a14;
+    color: #f2eede;
+    padding: 19mm 17mm 15mm 17mm;
+  }
+  .cover .kicker {
+    font-family: Consolas, monospace; font-size: 8.5pt; letter-spacing: .22em;
+    color: #ffd98a; text-transform: uppercase;
+  }
+  .cover h1 {
+    margin: 7mm 0 0; font-size: 47pt; line-height: .95; letter-spacing: .10em;
+    font-weight: 800; color: #ffffff;
+  }
+  .cover .sub {
+    margin: 4.5mm 0 0; font-size: 19pt; color: #ffd98a; font-weight: 600;
+    letter-spacing: .02em;
+  }
+  .cover .tagline {
+    margin: 3.5mm 0 0; font-size: 10.5pt; color: #b9b4c9; max-width: 150mm;
+  }
+  .cover-main { margin: 0; }
+  .cover .hero {
+    margin-top: 8mm; width: 176mm; height: 99mm; object-fit: cover;
+    border: 1px solid rgba(255,217,138,.38);
+    box-shadow: 0 3mm 9mm rgba(0,0,0,.55);
+  }
+  .cover .feat {
+    margin-top: 4.5mm; font-family: Consolas, monospace; font-size: 7.6pt;
+    letter-spacing: .18em; color: #ffd98a;
+  }
+  .cover .meta {
+    position: absolute; left: 17mm; right: 17mm; bottom: 14mm;
+    display: flex; justify-content: space-between; align-items: flex-end;
+    border-top: 1px solid rgba(255,255,255,.16); padding-top: 5mm;
+    font-size: 9pt; color: #b9b4c9;
+  }
+  .cover .meta b { color: #f2eede; font-weight: 600; }
+  .cover .url { font-family: Consolas, monospace; font-size: 9.5pt; color: #8fd3d0; }
+  .prism { display: flex; gap: 1.6mm; margin-top: 5mm; }
+  .prism i { height: 2.2mm; width: 16mm; display: block; }
+  .prism i:nth-child(1) { background: #dd442c; }
+  .prism i:nth-child(2) { background: #f4b41b; }
+  .prism i:nth-child(3) { background: #7fe08a; }
+  .prism i:nth-child(4) { background: #8fd3d0; }
+  .prism i:nth-child(5) { background: #b48cf2; }
+
+  /* ---------- sections ---------- */
+  .sec-head { display: flex; align-items: baseline; gap: 4mm; border-bottom: 1.2px solid #d8d1c0; padding-bottom: 2.5mm; }
+  .sec-num { font-family: Consolas, monospace; font-size: 10pt; color: #8a5a00; letter-spacing: .14em; }
+  .sec-head h2 { margin: 0; font-size: 21pt; letter-spacing: .01em; font-weight: 700; color: #211c33; }
+  .kicker { font-family: Consolas, monospace; font-size: 8pt; letter-spacing: .18em; text-transform: uppercase; color: #8a5a00; }
+  .lead { font-size: 12.5pt; line-height: 1.45; margin: 5mm 0 0; color: #2b2540; }
+  p { font-size: 9.6pt; line-height: 1.5; margin: 3mm 0 0; color: #38324a; }
+  .muted { color: #6b6678; }
+  .small { font-size: 8.4pt; line-height: 1.45; }
+  .foot {
+    position: absolute; left: 17mm; right: 17mm; bottom: 7mm;
+    display: flex; justify-content: space-between;
+    font-family: Consolas, monospace; font-size: 7.5pt; color: #8d879b;
+    border-top: 1px solid #ddd6c6; padding-top: 2mm;
+  }
+
+  /* ---------- stats ---------- */
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 3mm; margin-top: 6mm; }
+  .stat { background: #fffdf7; border: 1px solid #e4ddcd; border-top: 2.2px solid #b48cf2; padding: 3mm 3.5mm; }
+  .stat b { display: block; font-size: 20pt; line-height: 1; color: #211c33; font-weight: 800; }
+  .stat span { display: block; margin-top: 1.6mm; font-family: Consolas, monospace; font-size: 7.4pt; letter-spacing: .04em; color: #6b6678; text-transform: uppercase; }
+  .stat:nth-child(3n+2) { border-top-color: #f4b41b; }
+  .stat:nth-child(3n) { border-top-color: #7fd0c8; }
+
+  /* ---------- table ---------- */
+  table { width: 100%; border-collapse: collapse; margin-top: 4.5mm; }
+  th { text-align: left; font-family: Consolas, monospace; font-size: 7.4pt; letter-spacing: .08em; text-transform: uppercase; color: #6b6678; border-bottom: 1.2px solid #c9c1af; padding: 2mm 2mm; }
+  td { font-size: 8.7pt; line-height: 1.4; padding: 2.2mm 2mm; border-bottom: 1px solid #e4ddcd; vertical-align: top; color: #2f2a40; }
+  td b { color: #211c33; }
+  tr:nth-child(even) td { background: rgba(255,253,247,.55); }
+  .tag { display: inline-block; font-family: Consolas, monospace; font-size: 6.9pt; padding: .6mm 1.6mm; border: 1px solid #c9b98e; color: #7a5a10; background: #fbf3d8; }
+  .ok { color: #2f7a4f; font-weight: 700; }
+
+  /* ---------- callout / boxes ---------- */
+  .note { margin-top: 5mm; padding: 4mm 5mm; background: #fffdf7; border-left: 3px solid #b48cf2; }
+  .note .kicker { color: #6b4bb8; }
+  .note p { margin-top: 1.5mm; }
+  .cmd { margin-top: 4mm; background: #14111f; color: #d8d3e6; padding: 4.5mm 5mm; border-radius: 1.5mm; }
+  .cmd div { font-family: Consolas, monospace; font-size: 8.6pt; line-height: 1.75; white-space: pre; }
+  .cmd .c { color: #7fd0c8; }
+  .cmd .g { color: #8d879b; }
+
+  /* ---------- images ---------- */
+  figure { margin: 4mm 0 0; }
+  figure img { display: block; width: 100%; border: 1px solid #cfc7b5; }
+  figcaption { margin-top: 1.8mm; font-family: Consolas, monospace; font-size: 7.4pt; color: #6b6678; letter-spacing: .02em; }
+  .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 4mm; }
+  .shot-s { width: 96mm; margin-left: auto; margin-right: auto; }
+  .shot-s img { height: 54mm; object-fit: cover; }
+  .shot-m { width: 112mm; margin-left: auto; margin-right: auto; }
+  .shot-m img { height: 63mm; object-fit: cover; }
+
+  /* ---------- lists ---------- */
+  ul.clean { list-style: none; margin: 3mm 0 0; padding: 0; }
+  ul.clean li { position: relative; padding-left: 5mm; margin-top: 2.2mm; font-size: 9pt; line-height: 1.42; color: #38324a; }
+  ul.clean li::before { content: ""; position: absolute; left: 0; top: 1.4mm; width: 2.4mm; height: 2.4mm; background: #b48cf2; }
+  ul.clean li b { color: #211c33; }
+
+  .two { display: grid; grid-template-columns: 1fr 1fr; gap: 7mm; }
+  .two-tight { display: grid; grid-template-columns: 1.1fr .9fr; gap: 7mm; }
+
+  .card { background: #fffdf7; border: 1px solid #e4ddcd; padding: 4mm 4.5mm; }
+  .card h3 { margin: 0 0 1.5mm; font-size: 10.5pt; color: #211c33; }
+  .card p { margin: 0; font-size: 8.6pt; line-height: 1.45; }
+  .icons { display: grid; grid-template-columns: repeat(3, 1fr); gap: 3mm; margin-top: 5mm; }
+
+  .tree { font-family: Consolas, monospace; font-size: 7.3pt; line-height: 1.46; color: #38324a; margin: 3mm 0 0; background: #fffdf7; border: 1px solid #e4ddcd; padding: 3mm 5mm; white-space: pre; }
+  .badge { display: inline-block; font-family: Consolas, monospace; font-size: 7.2pt; letter-spacing: .06em; padding: 1mm 2mm; background: #211c33; color: #ffd98a; }
+  .final-quote { margin: 5mm 0 0; border-top: 1px solid #d8d1c0; padding: 3.5mm 0 2mm; font-size: 11pt; line-height: 1.5; color: #2b2540; font-style: italic; }
+  .banner { margin-top: 5mm; background: #14111f; color: #d8d3e6; padding: 4mm 5mm; border-left: 3px solid #ffd98a; }
+  .banner .kicker { color: #ffd98a; }
+  .banner .url-big { margin-top: 1.5mm; font-family: Consolas, monospace; font-size: 11pt; color: #8fd3d0; letter-spacing: .01em; }
+</style>
+</head>
+<body>
+
+<!-- ============ 1 · COVER ============ -->
+<section class="page cover">
+  <div class="cover-main">
+    <div class="kicker">Informe de entrega · Diciembre 2026</div>
+    <h1>CROMÁTICA</h1>
+    <div class="sub">El Último Color</div>
+    <p class="tagline">Un platformer de pixel art sobre devolverle el color a un mundo que se apaga. Hecho con HTML5, JavaScript y Phaser 3; jugable en PC, navegador y móvil.</p>
+    <div class="prism"><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="hero" src="img/title.png" alt="Pantalla de título de CROMÁTICA">
+    <div class="feat">5 MUNDOS · 5 JEFES · 11 ENEMIGOS · 12 PERGAMINOS · 8 LOGROS</div>
+  </div>
+  <div class="meta">
+    <div>
+      <b>Lautaro Jossen</b><br>
+      Diseño, código, niveles, arte y música
+    </div>
+    <div style="text-align:right">
+      <span class="url">https://lautarojessen59-create.github.io/cromatica/</span><br>
+      Build 344de01ca2 · 15/12/2026
+    </div>
+  </div>
+</section>
+
+<!-- ============ 2 · RESUMEN ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">01</span><h2>Resumen de la entrega</h2></div>
+  <p class="lead">CROMÁTICA está terminado y se puede jugar de principio a fin, sin pasos manuales ni contenido faltante. La entrega incluye el juego completo, la build publicada, el código fuente y esta documentación.</p>
+
+  <p>El trabajo se hizo de punta a punta en este espacio de trabajo: configuración del motor y del build, cinco niveles diseñados como datos, un pipeline de arte propio sobre los packs CC0 de Kenney, sistemas de juego, interfaz, audio, PWA y publicación. Cada bloque se probó en un navegador real y se corrigió sobre la marcha; los niveles, además, pasan un validador automático que comprueba que la meta, los objetos y los secretos sean alcanzables con la física real del personaje.</p>
+
+  <div class="stats">
+    <div class="stat"><b>5</b><span>mundos</span></div>
+    <div class="stat"><b>11</b><span>tipos de enemigo</span></div>
+    <div class="stat"><b>5</b><span>jefes con fases</span></div>
+    <div class="stat"><b>12</b><span>pergaminos de lore</span></div>
+    <div class="stat"><b>8</b><span>logros</span></div>
+    <div class="stat"><b>6</b><span>temas musicales</span></div>
+    <div class="stat"><b>38</b><span>efectos y jingles</span></div>
+    <div class="stat"><b>2,12</b><span>MiB · 130 archivos</span></div>
+  </div>
+
+  <h3 style="margin:7mm 0 0; font-size:12pt; color:#211c33">Ficha técnica</h3>
+  <table>
+    <tr><td style="width:31mm"><b>Nombre</b></td><td>CROMÁTICA: El Último Color</td><td style="width:31mm"><b>Género</b></td><td>Plataformas 2D de precisión</td></tr>
+    <tr><td><b>Motor</b></td><td>Phaser 3.90.0 + esbuild 0.28.2</td><td><b>Resolución</b></td><td>640 × 360 virtuales, pixel art</td></tr>
+    <tr><td><b>Plataformas</b></td><td>PC, web y móvil (PWA instalable)</td><td><b>Duración</b></td><td>30–45 minutos; 100 % rejugable</td></tr>
+    <tr><td><b>Controles</b></td><td>Teclado, gamepad y táctil</td><td><b>Idioma</b></td><td>Español</td></tr>
+    <tr><td><b>Arte</b></td><td>Kenney CC0 + arte original</td><td><b>Audio</b></td><td>Chiptune procedural + Kenney CC0</td></tr>
+    <tr><td><b>Guardado</b></td><td>localStorage automático</td><td><b>Build</b></td><td>344de01ca2 · 15/12/2026</td></tr>
+  </table>
+
+  <h3 style="margin:6mm 0 0; font-size:12pt; color:#211c33">Qué incluye</h3>
+  <div class="two" style="margin-top:1mm">
+    <ul class="clean">
+      <li><b>Cinco mundos</b> con una mecánica nueva cada uno y dificultad progresiva.</li>
+      <li><b>Cinco jefes</b> con dos o tres fases, ataques telegrafiados y puerta de salida.</li>
+      <li><b>Historia completa:</b> intro, diálogos de NPC, jefes, giro argumental y epílogo.</li>
+      <li><b>Interfaz completa:</b> título, mapa, pausa, opciones, créditos y final.</li>
+    </ul>
+    <ul class="clean">
+      <li><b>Progresión guardada:</b> vidas, salud, checkpoints, chispas, fragmentos y logros.</li>
+      <li><b>PWA:</b> manifest, service worker y precache para jugar sin conexión.</li>
+      <li><b>Controles táctiles</b> con tamaño y opacidad ajustables, solo en pantallas táctiles.</li>
+      <li><b>Documentación:</b> GDD, créditos, README, validador de niveles y este informe.</li>
+    </ul>
+  </div>
+  <p class="final-quote">Cinco mundos, un farol y una idea simple: el color no vuelve solo, se comparte.</p>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>2 / 7</span></div>
+</section>
+
+<!-- ============ 3 · HISTORIA Y MUNDOS ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">02</span><h2>Historia y estructura</h2></div>
+  <p class="lead">Aurora vivía de la luz del Prisma, una fuente que repartía color a cada rincón. Una noche el Prisma estalló y el color empezó a drenarse del mundo, mundo por mundo.</p>
+  <p>Nima, aprendiz de farolera, es la última persona con una chispa de color viva dentro de su farol. Atraviesa cinco mundos para recuperar los fragmentos del Prisma, acompañada por Tilo —un topo farolero retirado— y por las voces de quienes quedaron atrás. Cada mundo tiene su paleta, su mecánica y su guardián; cada guardián custodia un fragmento y una razón para no entregarlo.</p>
+  <p class="small muted" style="margin-top:2mm">Sin spoilers: al final del cuarto mundo la historia reencuadra el objetivo, y el desenlace no consiste en volver al estado anterior.</p>
+
+  <table>
+    <thead><tr><th style="width:8mm">#</th><th style="width:39mm">Mundo</th><th>Mecánica nueva</th><th style="width:35mm">Jefe</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td><b>Bosque de Raíz</b><br><span class="small muted">verde y tierra</span></td><td>Plataformas móviles y cajas rompibles. Enseña salto, ataque y checkpoints.</td><td>Guardián Raíz<br><span class="small muted">2 fases</span></td></tr>
+      <tr><td>2</td><td><b>Cañón de Ocre</b><br><span class="small muted">naranja y arena</span></td><td>Doble salto, viento ascendente e interruptores que abren compuertas.</td><td>Avispa Reina<br><span class="small muted">2 fases</span></td></tr>
+      <tr><td>3</td><td><b>Ciénaga de Musgo</b><br><span class="small muted">azul verdoso y agua</span></td><td>Dash, flotabilidad en el agua y pinchos. Cambia el ritmo del recorrido.</td><td>Custodio de Ceniza<br><span class="small muted">3 fases</span></td></tr>
+      <tr><td>4</td><td><b>El Mundo sin Color</b><br><span class="small muted">gris · pack 1-Bit</span></td><td>Farol: la oscuridad oculta plataformas y enemigos; la luz los revela.</td><td>El Vacío<br><span class="small muted">3 fases</span></td></tr>
+      <tr><td>5</td><td><b>La Grieta del Prisma</b><br><span class="small muted">violeta y cristal</span></td><td>Todo junto: viento, agua, gravedad baja y cristales; cierre de la historia.</td><td>El Silencio<br><span class="small muted">3 fases · final</span></td></tr>
+    </tbody>
+  </table>
+
+  <div class="note">
+    <div class="kicker">El mundo gris obligatorio</div>
+    <p><b>El Mundo sin Color</b> usa el pack <i>1-Bit Platformer</i> de Kenney y una paleta monocroma. En la historia, el Devorador drenó ese mundo para esconder el fragmento: el color no está perdido, está guardado. La mecánica del farol convierte la limitación artística en regla de juego: hay plataformas y enemigos que solo existen mientras la luz los toca, y el jugador aprende a leer la oscuridad. Es el único nivel sin melodía: un drone y campanillas sostienen la tensión.</p>
+  </div>
+
+  <figure class="shot-s">
+    <img src="img/intro.png" alt="Introducción ilustrada del juego">
+    <figcaption>La intro se cuenta en una historieta de viñetas con texto, antes de habilitar el mapa de mundos.</figcaption>
+  </figure>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>3 / 7</span></div>
+</section>
+
+<!-- ============ 4 · SISTEMAS ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">03</span><h2>Sistemas y sensación de juego</h2></div>
+  <p class="lead">La prioridad fue que el control se sienta bien antes de agregar contenido. El movimiento se midió en el navegador y se ajustó con valores concretos, no a ojo.</p>
+
+  <div class="two" style="margin-top:5mm">
+    <div class="card">
+      <h3>Movimiento y game feel</h3>
+      <p>Gravedad 1500, velocidad 152 px/s, salto 432 y doble salto 356. <b>Coyote time</b> de 110 ms y <b>jump buffer</b> de 130 ms para que ningún salto se pierda por un frame. Salto variable al soltar, dash con invulnerabilidad breve, y un pequeño impulso al pisar enemigos.</p>
+    </div>
+    <div class="card">
+      <h3>Impacto</h3>
+      <p><b>Hit-stop</b> de 45–60 ms al golpear, shake de cámara configurable (0,006–0,03), destellos de daño, congelado de un frame en jefes y transiciones con fade. Todo el feedback se puede reducir desde Opciones si molesta.</p>
+    </div>
+    <div class="card">
+      <h3>Combate y enemigos</h3>
+      <p>Ataque corto cuerpo a cuerpo y pisotón. <b>11 tipos</b> con comportamientos propios: patrulla, salto, vuelo con deriva, disparo, persecución, bombas con mecha, blindaje, torreta, eco intangible, espora flotante y araña de grieta.</p>
+    </div>
+    <div class="card">
+      <h3>Jefes</h3>
+      <p>Cinco guardiantes con <b>dos o tres fases</b>, patrones telegrafiados y ventanas de castigo. Al caer abren la puerta del mundo, sueltan el fragmento y disparan el diálogo de cierre. La invulnerabilidad entre golpes evita que un ataque los borre.</p>
+    </div>
+    <div class="card">
+      <h3>Progresión</h3>
+      <p>Tres vidas, salud por golpes, checkpoints intermedios, chispas de puntaje, <b>5 fragmentos</b>, <b>12 pergaminos</b> de lore y <b>8 logros</b> (sin daño, velocidad, todos los recuerdos, jefes, final). El mapa muestra mundos desbloqueados y récords.</p>
+    </div>
+    <div class="card">
+      <h3>Interfaz y guardado</h3>
+      <p>Título, intro, mapa, HUD, pausa, opciones, fin de nivel, recuerdos, créditos y epílogo. Guardado automático en <b>localStorage</b> al entrar a un mundo, al tomar un fragmento y al cambiar opciones. “Continuar” retoma el último mundo.</p>
+    </div>
+  </div>
+
+  <div class="duo" style="margin-top:5mm">
+    <figure>
+      <img src="img/gameplay.png" alt="Nima en el Bosque de Raíz">
+      <figcaption>Mundo 1 · HUD, corazones, chispas y fragmento.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/boss.png" alt="Pelea contra el Guardián Raíz">
+      <figcaption>Jefe · barra de vida, nombre y arena de combate.</figcaption>
+    </figure>
+  </div>
+
+  <div class="note" style="margin-top:4mm">
+    <div class="kicker">Audio</div>
+    <p>La música es un motor de chiptune propio sobre Web Audio API: seis temas (título y un tema por mundo) con escala, tempo y timbres distintos. No usa pistas externas, así que no pesa y nunca se nota el corte del loop. Los 38 efectos y jingles vienen de los packs CC0 de Kenney y se reproducen en <span class="mono">.ogg</span> con respaldo <span class="mono">.m4a</span>.</p>
+  </div>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>4 / 7</span></div>
+</section>
+
+<!-- ============ 5 · CÓMO JUGAR ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">04</span><h2>Cómo jugar y cómo ejecutarlo</h2></div>
+  <p class="lead">Se juega directo en el navegador, sin instalar nada. La misma build funciona con teclado, gamepad o controles táctiles, y se puede instalar como aplicación.</p>
+
+  <table>
+    <thead><tr><th style="width:34mm">Acción</th><th>Teclado</th><th style="width:42mm">Gamepad</th><th style="width:44mm">Táctil</th></tr></thead>
+    <tbody>
+      <tr><td><b>Mover</b></td><td>← → o A / D</td><td>Stick izquierdo / cruceta</td><td>Pad direccional</td></tr>
+      <tr><td><b>Saltar</b></td><td>Espacio, ↑, Z o W</td><td>A</td><td>Botón de salto</td></tr>
+      <tr><td><b>Doble salto</b></td><td>Repetir en el aire (desde el mundo 2)</td><td>A</td><td>Botón de salto</td></tr>
+      <tr><td><b>Atacar</b></td><td>X o J</td><td>X</td><td>Botón de golpe</td></tr>
+      <tr><td><b>Dash</b></td><td>Shift o K (desde el mundo 3)</td><td>B o R1</td><td>Botón de dash</td></tr>
+      <tr><td><b>Interactuar</b></td><td>E o Enter</td><td>Y</td><td>Botón de acción</td></tr>
+      <tr><td><b>Pausa</b></td><td>Esc o P</td><td>Start</td><td>Botón de pausa</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:2.5mm">En menús: flechas o WASD para elegir, Enter/Espacio para confirmar y Esc para volver. El pad táctil aparece solo en dispositivos táctiles; tamaño y opacidad se ajustan en Opciones. En el mundo 4, el farol ilumina el entorno y revela lo que la oscuridad esconde.</p>
+
+  <div class="two" style="margin-top:6mm">
+    <div>
+      <h3 style="margin:0 0 1mm; font-size:12pt; color:#211c33">Ejecutar en local</h3>
+      <div class="cmd">
+        <div><span class="g"># instalar dependencias</span>
+<span class="c">npm</span> install
+<span class="g"># servidor con recarga</span>
+<span class="c">npm</span> run dev
+<span class="g"># build de producción</span>
+<span class="c">npm</span> run build
+<span class="g"># validar los 5 niveles</span>
+<span class="c">npm</span> run validate</div>
+      </div>
+      <p class="small" style="margin-top:3mm">El servidor abre <span class="mono">http://localhost:4173</span> y sirve <span class="mono">dist/</span>. El build es estático: se puede subir a cualquier hosting (GitHub Pages, Netlify, Cloudflare Pages).</p>
+    </div>
+    <div>
+      <h3 style="margin:0 0 1mm; font-size:12pt; color:#211c33">Instalar como app</h3>
+      <ul class="clean" style="margin-top:2mm">
+        <li><b>Android / Chrome:</b> abrir la URL y elegir “Instalar aplicación” o “Agregar a pantalla principal”.</li>
+        <li><b>iPhone / Safari:</b> Compartir → “Agregar a pantalla de inicio”.</li>
+        <li><b>Escritorio:</b> icono de instalación en la barra de direcciones de Chrome o Edge.</li>
+        <li>Tras la primera carga, el service worker precarga los 130 archivos y el juego arranca <b>sin conexión</b>.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="duo" style="margin-top:5mm">
+    <figure>
+      <img src="img/map.png" alt="Mapa de mundos">
+      <figcaption>Selección de mundo, progreso y récords.</figcaption>
+    </figure>
+    <figure>
+      <img src="img/dark.png" alt="El Mundo sin Color con el farol">
+      <figcaption>Mundo 4 · el farol revela plataformas y enemigos.</figcaption>
+    </figure>
+  </div>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>5 / 7</span></div>
+</section>
+
+<!-- ============ 6 · QA ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">05</span><h2>Validación y pruebas</h2></div>
+  <p class="lead">Antes de publicar se corrió el validador de niveles y una batería de pruebas de flujo en el navegador. Los cinco niveles son superables y ningún objeto queda inalcanzable.</p>
+
+  <table>
+    <thead><tr><th style="width:8mm">#</th><th>Mundo</th><th style="width:33mm">Plataformas alcanzables</th><th style="width:18mm">Meta</th><th style="width:18mm">Huérfanas</th><th style="width:20mm">Resultado</th></tr></thead>
+    <tbody>
+      <tr><td>1</td><td>Bosque de Raíz</td><td>163 / 163</td><td>sí</td><td>0</td><td class="ok">OK</td></tr>
+      <tr><td>2</td><td>Cañón de Ocre</td><td>173 / 173</td><td>sí</td><td>0</td><td class="ok">OK</td></tr>
+      <tr><td>3</td><td>Ciénaga de Musgo</td><td>199 / 199</td><td>sí</td><td>0</td><td class="ok">OK</td></tr>
+      <tr><td>4</td><td>El Mundo sin Color</td><td>162 / 162</td><td>sí</td><td>0</td><td class="ok">OK</td></tr>
+      <tr><td>5</td><td>La Grieta del Prisma</td><td>188 / 188</td><td>sí</td><td>0</td><td class="ok">OK</td></tr>
+    </tbody>
+  </table>
+  <p class="small muted" style="margin-top:2.5mm">El validador arma un grafo de apoyos y simula el alcance real del salto (ápice 3,72 tiles) con la caja del jugador, no con un punto. También revisa que la meta, los objetos, los pergaminos, los checkpoints y los NPC sean alcanzables desde el inicio.</p>
+
+  <h3 style="margin:6mm 0 0; font-size:12pt; color:#211c33">Pruebas en navegador</h3>
+  <ul class="clean">
+    <li><b>Jefes:</b> los cinco se derrotan, disparan su diálogo, abren la puerta y no lanzan errores.</li>
+    <li><b>Flujos:</b> Título → Intro → Juego → Fin de nivel → Mapa; Pausa → Opciones → volver; final con epílogo y estadísticas.</li>
+    <li><b>Consola:</b> 0 errores y 0 advertencias en las sesiones de prueba.</li>
+    <li><b>Pantallas:</b> layout verificado a 1500 × 1050 y en ventana pequeña (729 × 696); el HUD y los menús se reencuadran sin recortes.</li>
+    <li><b>Publicación:</b> la URL responde 200, <span class="mono">game.js</span> responde 200 y la escena de título carga con el build correcto.</li>
+  </ul>
+
+  <div class="note" style="margin-top:4mm">
+    <div class="kicker">Nota honesta</div>
+    <p>La interfaz táctil está implementada y se probó el layout en ventana pequeña, pero no en un teléfono físico. Antes de difundir el juego a mucha gente conviene una pasada de cinco minutos en un celular real para confirmar tamaño de botones y comodidad. Es el único punto que dejaría como verificación pendiente.</p>
+  </div>
+
+  <figure class="shot-m" style="margin-top:5mm">
+    <img src="img/ending.png" alt="Escena final con diálogo">
+    <figcaption>Cierre · el último diálogo antes del epílogo y las estadísticas.</figcaption>
+  </figure>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>6 / 7</span></div>
+</section>
+
+<!-- ============ 7 · ENTREGA ============ -->
+<section class="page">
+  <div class="sec-head"><span class="sec-num">06</span><h2>Entrega, publicación y estructura</h2></div>
+  <p class="lead">El juego está publicado en GitHub Pages y el repositorio guarda el código fuente completo. Cualquier cambio se reconstruye y se vuelve a subir con los mismos tres comandos.</p>
+
+  <div class="banner">
+    <div class="kicker">Jugarlo ahora</div>
+    <div class="url-big">https://lautarojessen59-create.github.io/cromatica/</div>
+  </div>
+
+  <div class="two" style="margin-top:5mm">
+    <div>
+      <div class="kicker">Repositorio</div>
+      <p style="font-family:Consolas,monospace; font-size:9pt; margin-top:1.5mm">github.com/lautarojessen59-create/cromatica</p>
+      <div class="kicker" style="margin-top:4mm">Build publicada</div>
+      <p style="margin-top:1.5mm"><span class="badge">344de01ca2</span> · 130 archivos · 2,12 MiB</p>
+    </div>
+    <div>
+      <div class="kicker">Actualizar la versión publicada</div>
+      <div class="cmd" style="margin-top:2mm">
+        <div><span class="c">npm</span> run build
+<span class="g"># copiar dist/ a la rama gh-pages</span>
+<span class="g"># y hacer push de la rama</span></div>
+      </div>
+      <p class="small" style="margin-top:2.5mm">El service worker usa un hash del contenido del build como versión de caché: si cambia un archivo, cambia el hash y el navegador descarga la versión nueva sin quedar atrapado en la vieja.</p>
+    </div>
+  </div>
+
+  <h3 style="margin:7mm 0 0; font-size:12pt; color:#211c33">Estructura del proyecto</h3>
+  <div class="tree">cromatica/
+├─ index.html · manifest.webmanifest · sw.js
+├─ src/
+│  ├─ main.js            configuración de Phaser y arranque
+│  ├─ core/              save, audio, input, fx, parallax, texturas
+│  ├─ levels/levels.js   datos de los 5 niveles + lore
+│  ├─ entities/          jugador, enemigos, jefes, props
+│  ├─ scenes/            Boot · Title · Intro · Map · Game · HUD
+│  │                     Pause · Options · LevelEnd · Memories
+│  │                     Credits · Ending
+│  ├─ ui/                widgets y cajas de diálogo
+│  └─ data/story.js      guion, diálogos y créditos
+├─ assets/               arte, audio y fuentes (Kenney + generado)
+├─ tools/                build, serve, generación y validación
+├─ docs/GDD.md           documento de diseño
+└─ dist/                 build de producción (generado)</div>
+
+  <h3 style="margin:6mm 0 0; font-size:12pt; color:#211c33">Créditos y licencias</h3>
+  <p>Arte base de <b>Kenney</b> (CC0 1.0): Pixel Platformer, 1-Bit Platformer, Pixel UI, Input Prompts, fuentes, Interface Sounds, Digital Audio y Music Jingles. El arte original (Nima, NPC, 11 enemigos, 5 jefes, props, logo e iconos) se generó con scripts propios de Python + Pillow sobre la paleta de Kenney. Música: motor de chiptune procedural propio. Motor: Phaser 3 (MIT). El detalle completo está en <span class="mono">CREDITS.md</span> y las licencias originales se conservan en <span class="mono">packs/</span>.</p>
+
+  <div class="note" style="margin-top:5mm">
+    <div class="kicker">Estado del proyecto</div>
+    <p><b>Terminado y publicado.</b> Decisión de Laucraft: <b>no publicar por ahora</b> (el juego se comparte por la URL de GitHub Pages). No se incluyen claves, credenciales ni rutas personales en el paquete. Los archivos de estado y las notas internas quedan fuera de cualquier publicación.</p>
+  </div>
+  <div class="foot"><span>CROMÁTICA · Resumen de desarrollo</span><span>7 / 7</span></div>
+</section>
+
+</body>
+</html>

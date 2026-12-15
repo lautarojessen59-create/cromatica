@@ -16,10 +16,14 @@ export class PauseScene extends Phaser.Scene {
     dim(this, 0.68)
     panel(this, 180, 54, 280, 248, { accent: 0xfee481 })
     this.add.text(GAME_W / 2, 72, 'PAUSA', {
-      ...TXT(20, '#fee481'), stroke: '#0b0a14', strokeThickness: 4,
+      ...TXT(24, '#fee481'), stroke: '#0b0a14', strokeThickness: 4,
     }).setOrigin(0.5).setResolution(2)
-    this.add.text(GAME_W / 2, 94, WORLD_NAMES[this.level - 1] || '', { ...TXT(14, '#c9c9d6') })
+    this.add.text(GAME_W / 2, 96, WORLD_NAMES[this.level - 1] || '', { ...TXT(14, '#c9c9d6') })
       .setOrigin(0.5).setResolution(3)
+    const rule = this.add.graphics()
+    rule.fillStyle(0x5b5a80, 0.55)
+    rule.fillRect(202, 110, 236, 1)
+    rule.fillRect(202, 242, 236, 1)
 
     const items = [
       {
@@ -44,10 +48,10 @@ export class PauseScene extends Phaser.Scene {
       hints: false,
       onChange: (i) => this.hint.setText(items[i].hint),
     })
-    this.hint = this.add.text(GAME_W / 2, 256, items[0].hint, { ...TXT(14, '#959ab1') })
+    this.hint = this.add.text(GAME_W / 2, 260, items[0].hint, { ...TXT(14, '#c9c9d6') })
       .setOrigin(0.5).setResolution(3)
 
-    this.add.text(GAME_W / 2, GAME_H - 14, 'Esc / P reanudar', { ...TXT(12, '#5b5a80') })
+    this.add.text(GAME_W / 2, GAME_H - 14, 'Esc / P reanudar', { ...TXT(12, '#8a86ad') })
       .setOrigin(0.5, 1).setResolution(3)
 
     this.inp = new InputKit(this)
@@ -73,6 +77,9 @@ export class PauseScene extends Phaser.Scene {
   }
 
   openOptions() {
+    // hide the paused panel: a paused Phaser scene still renders, and it would
+    // sit on top of the Options screen.
+    this.scene.setVisible(false)
     this.scene.launch('Options', { from: 'Pause' })
     this.scene.pause()
   }

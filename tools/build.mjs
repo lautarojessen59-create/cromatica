@@ -66,15 +66,16 @@ let total = 0
 for (const f of files) total += fs.statSync(path.join(dist, f)).size
 fs.writeFileSync(path.join(dist, 'precache.json'), JSON.stringify(files))
 
-// inject a content hash into the service worker so each build gets a new cache
+// inject a content hash into the service worker so each build gets a new cache.
+// Hash the bytes, not just the file list: a code change of identical size must
+// still invalidate the old cache, otherwise players keep the stale bundle.
 const build = crypto.createHash('sha256')
-  .update(JSON.stringify(files))
-  .update(String(total))
-  .digest('hex').slice(0, 10)
+for (const f of files) build.update(f).update(fs.readFileSync(path.join(dist, f)))
+const buildId = build.digest('hex').slice(0, 10)
 const swPath = path.join(dist, 'sw.js')
-fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace('__BUILD__', build))
+fs.writeFileSync(swPath, fs.readFileSync(swPath, 'utf8').replace('__BUILD__', buildId))
 
 const cacheFiles = files.filter(f => f !== '/sw.js')
 let cacheBytes = 0
 for (const f of cacheFiles) cacheBytes += fs.statSync(path.join(dist, f)).size
-console.log(`built ${files.length} files, ${(total / 1024 / 1024).toFixed(2)} MiB (offline ${(cacheBytes / 1024 / 1024).toFixed(2)} MiB) · build ${build}`)
+console.log(`built ${files.length} files, ${(total / 1024 / 1024).toFixed(2)} MiB (offline ${(cacheBytes / 1024 / 1024).toFixed(2)} MiB) · build ${buildId}`)

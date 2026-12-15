@@ -26,15 +26,15 @@ export class TitleScene extends Phaser.Scene {
     shade.fillRect(0, 0, GAME_W, 190)
     this.add.rectangle(0, GAME_H - 76, GAME_W, 76, 0x0b0a14, 0.35).setOrigin(0).setDepth(-5)
 
-    this.add.image(320, 76, 'logo').setScale(1.15).setDepth(3)
+    this.add.image(320, 66, 'logo').setScale(1.15).setDepth(3)
     this.add.text(320, 146, 'El Último Color', {
-      ...TXT(16, '#fee481'), stroke: '#0b0a14', strokeThickness: 5,
+      ...TXT(16, '#ffd98a'), stroke: '#0b0a14', strokeThickness: 4,
     }).setOrigin(0.5).setResolution(2).setDepth(3)
 
-    // Nima waiting next to the menu
-    const nima = this.add.sprite(112, GAME_H - TILE * 2 + 2, 'nima', 0).setOrigin(0.5, 1).setScale(2.2)
+    // Nima waiting at the edge of the light
+    const nima = this.add.sprite(70, GAME_H - TILE * 2 + 2, 'nima', 0).setOrigin(0.5, 1).setScale(2.2)
     nima.play('nima-idle')
-    const glow = this.add.image(112, GAME_H - 78, 'glow').setTint(0xffe9a8).setAlpha(0.5).setScale(1.6)
+    const glow = this.add.image(70, GAME_H - 78, 'glow').setTint(0xffe9a8).setAlpha(0.5).setScale(1.6)
     this.tweens.add({ targets: glow, alpha: 0.3, duration: 1600, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' })
 
     const items = []
@@ -67,14 +67,14 @@ export class TitleScene extends Phaser.Scene {
       })
     }
 
-    panel(this, 300, 164, 330, 168, { fill: 0x0b0a14, alpha: 0.62, accent: 0xfee481 })
+    panel(this, 155, 172, 330, items.length * 22 + 24, { fill: 0x0b0a14, alpha: 0.82, accent: 0xfee481 })
 
-    this.info = this.add.text(GAME_W / 2, GAME_H - 20, items[0].hint, {
+    this.info = this.add.text(GAME_W / 2, GAME_H - 14, items[0].hint, {
       ...TXT(16, '#e8e4f0'), backgroundColor: 'rgba(11,10,20,0.7)', padding: { x: 8, y: 3 },
     }).setOrigin(0.5).setResolution(2).setAlpha(0.95).setDepth(4)
 
-    this.menu = new Menu(this, 322, 176, 280, items, {
-      rowH: 24,
+    this.menu = new Menu(this, 177, 185, 280, items, {
+      rowH: 22,
       onChange: (i) => this.info.setText(items[i].hint || ''),
     })
     this.menu.hints.setVisible(false)
